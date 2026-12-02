@@ -222,7 +222,7 @@ async function logout() {
       <a href="/tech#packs" class="min-h-[44px] flex items-center text-white/70 no-underline text-lg font-heading font-semibold hover:text-blue" @click="closeMenu">{{ t('nav.packs') }}</a>
       <a href="/tech#retainers" class="min-h-[44px] flex items-center text-white/70 no-underline text-lg font-heading font-semibold hover:text-blue" @click="closeMenu">{{ t('nav.retainers') }}</a>
       <a href="/tech#metodologia" class="min-h-[44px] flex items-center text-white/70 no-underline text-lg font-heading font-semibold hover:text-blue" @click="closeMenu">{{ t('nav.method') }}</a>
-      <a href="/tech#nosaltres" class="min-h-[44px] flex items-center text-white/70 no-underline text-lg font-heading font-semibold hover:text-blue" @click="closeMenu">{{ t('nav.about') }}</a>
+      <a href="/tech#productos" class="min-h-[44px] flex items-center text-white/70 no-underline text-lg font-heading font-semibold hover:text-blue" @click="closeMenu">{{ t('nav.products') }}</a>
 
       <template v-if="auth.isAuthenticated">
         <RouterLink

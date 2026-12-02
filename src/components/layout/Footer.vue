@@ -71,8 +71,8 @@ const linkClass =
         <h5 class="text-white text-sm font-semibold mb-3.5 tracking-wide">{{ t('foot.s3') }}</h5>
         <ul class="list-none">
           <li class="mb-2">
-            <RouterLink :to="{ path: '/tech', hash: '#nosaltres' }" :class="linkClass">
-              {{ t('foot.s3l1') }}
+            <RouterLink :to="{ path: '/tech', hash: '#productos' }" :class="linkClass">
+              {{ t('nav.products') }}
             </RouterLink>
           </li>
           <li class="mb-2">

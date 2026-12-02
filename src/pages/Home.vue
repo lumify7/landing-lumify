@@ -5,7 +5,7 @@ import Services from '../components/HomeSections/Services.vue'
 import Packs from '../components/HomeSections/Packs.vue'
 import Retainers from '../components/HomeSections/Retainers.vue'
 import Methodology from '../components/HomeSections/Methodology.vue'
-import About from '../components/HomeSections/About.vue'
+import Products from '../components/HomeSections/Products.vue'
 import Register from '../components/HomeSections/Register.vue'
 import { useScrollReveal } from '../composables/useScrollReveal'
 
@@ -22,7 +22,7 @@ useScrollReveal('.reveal')
       <Packs />
       <Retainers />
       <Methodology />
-      <About />
+      <Products />
       <Register />
     </main>
   </div>

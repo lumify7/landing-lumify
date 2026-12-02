@@ -8,7 +8,7 @@ const links = [
   { href: '/tech#packs', key: 'nav.packs' },
   { href: '/tech#retainers', key: 'nav.retainers' },
   { href: '/tech#metodologia', key: 'nav.method' },
-  { href: '/tech#nosaltres', key: 'nav.about' },
+  { href: '/tech#productos', key: 'nav.products' },
 ] as const
 </script>
 
