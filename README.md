@@ -140,6 +140,17 @@ Todos los comandos se ejecutan desde la raíz del proyecto (`lumify`).
 
 ---
 
+## SEO y prerender
+
+Las páginas públicas se generan como HTML ya pintado al compilar, para que Google, Bing y las previsualizaciones de LinkedIn o WhatsApp lean el contenido sin ejecutar JavaScript.
+
+- **Qué páginas:** las de `PUBLIC_PAGES` en `src/seo.ts` (`/`, `/tech`, `/logistics`, `/book`, `/privacy`, `/terms`, `/cookies`). Para añadir una página pública, añádela ahí con su título y descripción.
+- **Cómo:** `pnpm run build` compila el cliente, compila `src/entry-server.ts` para Node y ejecuta `scripts/prerender.mjs`, que escribe `dist/index.html`, `dist/tech.html`… y el `dist/sitemap.xml`.
+- **En el navegador** esas páginas se «hidratan» (`data-prerendered` en `#app`) y el router actualiza título, descripción y canónica al navegar.
+- **Rutas privadas** (`/login`, `/admin`…) usan `dist/app.html`: página vacía con `noindex`, servida por la regla de `public/_redirects`.
+- **Dominio canónico:** `https://www.lumify.es` (sin barra final). `robots.txt` enlaza este sitemap y el de `pim.lumify.es`.
+- **Código que se ejecuta en el prerender:** no uses `window`, `document` ni `localStorage` directamente en el `setup` de un componente; hazlo dentro de `onMounted` o comprueba antes `typeof document !== 'undefined'`.
+
 ## Estructura del proyecto
 
 Resumen de los directorios y archivos principales:

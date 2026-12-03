@@ -29,7 +29,7 @@ const contextLabel = computed(() => {
 
 function updateBodyScroll() {
   const lock = !!currentModalKey.value || isPricingOpen.value || mobileMenuOpen.value
-  document.body.style.overflow = lock ? 'hidden' : ''
+  if (typeof document !== 'undefined') document.body.style.overflow = lock ? 'hidden' : ''
 }
 watch([currentModalKey, isPricingOpen, mobileMenuOpen], updateBodyScroll, { immediate: true })
 

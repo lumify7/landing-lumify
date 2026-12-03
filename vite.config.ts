@@ -24,6 +24,16 @@ function netlifyRequireViteApiBaseUrl(): Plugin {
   }
 }
 
+/** En desarrollo no hay prerender: rellena los huecos de index.html con valores por defecto. */
+function devHtmlPlaceholders(): Plugin {
+  return {
+    name: 'dev-html-placeholders',
+    apply: 'serve',
+    transformIndexHtml: (html) =>
+      html.replace('<!--app-head-->', '<title>Lumify (desarrollo)</title>').replace(' data-app-attrs', '').replace('<!--app-html-->', ''),
+  }
+}
+
 const dockerDev = process.env.CHOKIDAR_USEPOLLING === 'true'
 
 // https://vite.dev/config/
@@ -33,7 +43,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  plugins: [netlifyRequireViteApiBaseUrl(), vue(), tailwindcss()],
+  plugins: [netlifyRequireViteApiBaseUrl(), devHtmlPlaceholders(), vue(), tailwindcss()],
   build: {
     cssMinify: 'esbuild',
   },

@@ -1,6 +1,9 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /verify-otp
 
-# Sitemap (reemplaza el dominio por tu URL de producción si es distinta)
-Sitemap: https://lumify.es/sitemap.xml
+Sitemap: https://www.lumify.es/sitemap.xml
+Sitemap: https://pim.lumify.es/sitemap.xml
